@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鹈鹕骑自行车 · 不同模型效果对比</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", system-ui, sans-serif;
+    background: #f4f7fb;
+    color: #233;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 56px; }
+  h1 { font-size: 25px; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 32px 0 14px; }
+  .sub { color: #667; font-size: 14px; line-height: 1.6; margin: 0; }
+  code { background: #e8edf6; padding: 2px 6px; border-radius: 4px; }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  figure {
+    margin: 0;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 260px;
+    border: 0;
+    background: #10141c;
+  }
+  figcaption {
+    padding: 10px 14px;
+    font-size: 14px;
+    border-top: 1px solid #eef2f7;
+  }
+  figcaption a, td a { color: #2f6fed; text-decoration: none; }
+  figcaption a:hover, td a:hover { text-decoration: underline; }
+
+  #charts { display: grid; gap: 16px; }
+  .chart {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .chart h3 { margin: 0 0 8px; font-size: 15px; color: #344; }
+  .chart svg { display: block; width: 100%; height: auto; }
+
+  .table-wrap { overflow-x: auto; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  caption { text-align: left; color: #667; font-size: 13px; padding-bottom: 8px; }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 14px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e8edf4;
+  }
+  th { background: #eef3fb; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .note { color: #667; font-size: 13px; line-height: 1.7; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>鹈鹕骑自行车 · 不同模型效果对比</h1>
+  <p class="sub">提示词：<code>创建一个HTML 文件，使用SVG 绘制一只鹈鹕骑自行车的2D 动画。要求：车轮旋转、脚踏与腿部联动、背景可移动，输出单文件HTML</code></p>
+
+  <h2>效果展示</h2>
+  <div class="gallery">
+    <figure>
+      <iframe src="hy4-flash-high-opencode-tui.html" title="hy4-flash-high-opencode-tui 效果" loading="lazy"></iframe>
+      <figcaption><a href="hy4-flash-high-opencode-tui.html" target="_blank">hy4-flash-high-opencode-tui</a></figcaption>
+    </figure>
+    <figure>
+      <iframe src="deepseek-v4.1-1214-max-opencode-tui.html" title="deepseek-v4.1-1214-max 效果" loading="lazy"></iframe>
+      <figcaption><a href="deepseek-v4.1-1214-max-opencode-tui.html" target="_blank">deepseek-v4.1-1214-max</a></figcaption>
+    </figure>
+    <figure>
+      <iframe src="deepseek-v4.1-1214-low-opencode-tui.html" title="deepseek-v4.1-1214-low 效果" loading="lazy"></iframe>
+      <figcaption><a href="deepseek-v4.1-1214-low-opencode-tui.html" target="_blank">deepseek-v4.1-1214-low</a></figcaption>
+    </figure>
+    <figure>
+      <iframe src="glm-5.3-max-opencode-tui.html" title="glm-5.3-max-opencode-tui 效果" loading="lazy"></iframe>
+      <figcaption><a href="glm-5.3-max-opencode-tui.html" target="_blank">glm-5.3-max-opencode-tui</a></figcaption>
+    </figure>
+    <figure>
+      <iframe src="kimi-k3.1-pro-opencode-tui.html" title="kimi-k3.1-pro-opencode-tui 效果" loading="lazy"></iframe>
+      <figcaption><a href="kimi-k3.1-pro-opencode-tui.html" target="_blank">kimi-k3.1-pro-opencode-tui</a></figcaption>
+    </figure>
+  </div>
+
+  <h2>数据折线图</h2>
+  <div id="charts"></div>
+
+  <h2>生成数据与价格估算</h2>
+  <div class="table-wrap">
+  <table>
+    <caption>价格单位：美元 / 百万 token；费用 = token 数 × 单价；deepseek-v4.1-1214-max 与 deepseek-v4.1-1214-low 采用峰价</caption>
+    <thead>
+      <tr>
+        <th>模型</th><th>效果文件</th><th>耗时</th><th>Tokens</th><th>速度</th>
+        <th>输入价</th><th>输出价</th><th>估算价格</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>hy4-flash-high-opencode-tui</td>
+        <td><a href="hy4-flash-high-opencode-tui.html" target="_blank">hy4-flash-high-opencode-tui</a></td>
+        <td>48.4s</td><td>16,007</td><td>165.4 tok/s</td>
+        <td>$0.07</td><td>$0.281</td><td>$0.0028</td>
+      </tr>
+      <tr>
+        <td>deepseek-v4.1-1214-max</td>
+        <td><a href="deepseek-v4.1-1214-max-opencode-tui.html" target="_blank">deepseek-v4.1-1214-max</a></td>
+        <td>18m47s</td><td>128,010</td><td>109.9 tok/s</td>
+        <td>$0.30</td><td>$1.20</td><td>$0.1499</td>
+      </tr>
+      <tr>
+        <td>deepseek-v4.1-1214-low</td>
+        <td><a href="deepseek-v4.1-1214-low-opencode-tui.html" target="_blank">deepseek-v4.1-1214-low</a></td>
+        <td>3m29s</td><td>39,172</td><td>147.8 tok/s</td>
+        <td>$0.30</td><td>$1.20</td><td>$0.0396</td>
+      </tr>
+      <tr>
+        <td>glm-5.3-max-opencode-tui</td>
+        <td><a href="glm-5.3-max-opencode-tui.html" target="_blank">glm-5.3-max-opencode-tui</a></td>
+        <td>6m10s</td><td>38,760</td><td>79.5 tok/s</td>
+        <td>$1.40</td><td>$4.40</td><td>$0.1425</td>
+      </tr>
+      <tr>
+        <td>kimi-k3.1-pro-opencode-tui</td>
+        <td><a href="kimi-k3.1-pro-opencode-tui.html" target="_blank">kimi-k3.1-pro-opencode-tui</a></td>
+        <td>3m25s</td><td>22,502</td><td>69.0 tok/s</td>
+        <td>$2.00</td><td>$10.00</td><td>$0.1582</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">
+    README 只给出总 token 数和输出速度，所以按「输出 token = 速度 × 耗时，输入 token = 总 token − 输出 token」推导后计价（例：hy4-flash-high-opencode-tui 输入约 8002、输出约 8005）。若「速度」统计的口径不同，实际账单会有偏差。<br>
+    定价来源：hy4-flash-high-opencode-tui $0.07/$0.281；deepseek-v4.1-1214-max 与 deepseek-v4.1-1214-low 采用峰价 $0.30/$1.20（工作日 01:00–04:00、06:00–10:00 UTC）；glm-5.3-max-opencode-tui $1.40/$4.40；kimi-k3.1-pro-opencode-tui $2.00/$10.00。
+  </p>
+</main>
+<script>
+  const rows = [...document.querySelectorAll('tbody tr')].map(tr => {
+    const c = [...tr.children].map(td => td.textContent.trim());
+    const sec = t => {
+      const m = t.match(/^(?:(\d+)m)?([\d.]+)s$/);
+      return m ? (+(m[1] || 0)) * 60 + +m[2] : +t;
+    };
+    return {
+      name: c[0],
+      values: [sec(c[2]), +c[3].replace(/,/g, ''), parseFloat(c[4]),
+               +c[5].replace('$', ''), +c[6].replace('$', ''), +c[7].replace('$', '')]
+    };
+  });
+  const metrics = ['耗时（秒）', 'Tokens', '速度（tok/s）', '输入价（$/M）', '输出价（$/M）', '估算价格（$）'];
+
+  const decimals = [0, 0, 1, 2, 3, 4];
+  const fmt = (v, d) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  const chart = (title, index) => {
+    const vals = rows.map(r => r.values[index]);
+    const d = decimals[index];
+    const max = Math.max(...vals) * 1.1 || 1;
+    const x = i => 70 + i * 175;
+    const y = v => 230 - (v / max) * 200;
+    const grid = [0, .25, .5, .75, 1].map(f => {
+      const gy = 230 - f * 200;
+      return `<line x1="60" y1="${gy}" x2="780" y2="${gy}" stroke="#e6ecf3"/>` +
+             `<text x="54" y="${gy + 4}" fill="#8895a5" font-size="11" text-anchor="end">${fmt(f * max, d)}</text>`;
+    }).join('');
+    const pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    const dots = vals.map((v, i) =>
+      `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#2f6fed"/>` +
+      `<text x="${x(i)}" y="${y(v) - 10}" fill="#2f6fed" font-size="12" font-weight="bold" text-anchor="middle">${fmt(v, d)}</text>`
+    ).join('');
+    const labels = rows.map((r, i) =>
+      `<text x="${x(i)}" y="255" fill="#667" font-size="10" text-anchor="middle" transform="rotate(-40 ${x(i)} 255)">${r.name}</text>`
+    ).join('');
+    return `<div class="chart"><h3>${title}</h3><svg viewBox="0 0 800 310" role="img" aria-label="${title}折线图">` +
+      grid + `<line x1="60" y1="230" x2="780" y2="230" stroke="#8391a3"/>` +
+      `<polyline points="${pts}" fill="none" stroke="#2f6fed" stroke-width="3" stroke-linejoin="round"/>` +
+      dots + labels + `</svg></div>`;
+  };
+
+  document.getElementById('charts').innerHTML = metrics.map((m, i) => chart(m, i)).join('');
+</script>
+</body>
+</html>

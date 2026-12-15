@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鹈鹕的海岸骑行</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #dcecee;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .stage {
+      width: min(1200px, 100%);
+      overflow: hidden;
+      border-radius: 26px;
+      background: #a9dfe9;
+      box-shadow: 0 24px 70px #315b6630, 0 3px 12px #315b6620;
+    }
+    svg { display: block; width: 100%; height: auto; }
+    @media (max-width: 600px) {
+      body { padding: 0; }
+      .stage { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <svg viewBox="0 0 1200 700" role="img" aria-labelledby="svgTitle svgDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="svgTitle">一只鹈鹕骑自行车</title>
+      <desc id="svgDesc">白色鹈鹕踩着青色自行车，车轮和曲柄持续旋转，双腿随脚踏运动，云朵、山丘、树木和道路以不同速度向后移动。</desc>
+
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#78cbdf"/>
+          <stop offset="1" stop-color="#e8f3df"/>
+        </linearGradient>
+        <linearGradient id="grass" x2="0" y2="1">
+          <stop stop-color="#9acb9a"/>
+          <stop offset="1" stop-color="#6fa681"/>
+        </linearGradient>
+        <linearGradient id="road" x2="0" y2="1">
+          <stop stop-color="#62787c"/>
+          <stop offset="1" stop-color="#3e545b"/>
+        </linearGradient>
+        <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#fffef4"/>
+          <stop offset="0.65" stop-color="#edf1e8"/>
+          <stop offset="1" stop-color="#ccdad8"/>
+        </linearGradient>
+        <linearGradient id="wing" x1="0" y1="0" x2="0.8" y2="1">
+          <stop stop-color="#f9fbf2"/>
+          <stop offset="1" stop-color="#b8cccd"/>
+        </linearGradient>
+        <linearGradient id="beak" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#ffc857"/>
+          <stop offset="1" stop-color="#ed8b3c"/>
+        </linearGradient>
+        <radialGradient id="sun">
+          <stop stop-color="#fff9bd"/>
+          <stop offset="0.7" stop-color="#ffe892"/>
+          <stop offset="1" stop-color="#ffe892" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+
+        <g id="cloudTile" fill="#fff" opacity="0.82">
+          <g transform="translate(145 112)">
+            <ellipse cx="0" cy="14" rx="83" ry="24"/>
+            <circle cx="-34" cy="0" r="31"/><circle cx="10" cy="-15" r="43"/><circle cx="52" cy="5" r="29"/>
+          </g>
+          <g transform="translate(650 72) scale(.7)">
+            <ellipse cx="0" cy="14" rx="92" ry="25"/>
+            <circle cx="-44" cy="0" r="32"/><circle cx="5" cy="-18" r="46"/><circle cx="57" cy="4" r="31"/>
+          </g>
+          <g transform="translate(1020 205) scale(.5)">
+            <ellipse cx="0" cy="14" rx="92" ry="25"/>
+            <circle cx="-44" cy="0" r="32"/><circle cx="5" cy="-18" r="46"/><circle cx="57" cy="4" r="31"/>
+          </g>
+        </g>
+
+        <g id="mountainTile">
+          <path d="M0 420V350L140 230 250 340 390 185 570 360 720 240 900 360 1040 205 1200 350V420Z" fill="#a8c9c8"/>
+          <path d="M310 280 390 185 470 270 430 252 394 276 363 245Z" fill="#e7eee3" opacity=".8"/>
+          <path d="M980 275 1040 205 1105 280 1058 255 1035 269 1018 249Z" fill="#e7eee3" opacity=".8"/>
+        </g>
+
+        <g id="hillTile">
+          <path d="M0 450Q130 320 300 430 470 300 650 430 850 320 1000 420 1100 360 1200 450V500H0Z" fill="#79ae91"/>
+          <path d="M0 468Q190 390 360 460 560 380 760 462 1000 385 1200 468V510H0Z" fill="#659b7e" opacity=".7"/>
+        </g>
+
+        <g id="tree">
+          <path d="M-6 0-3-75H5L8 0Z" fill="#6b6650"/>
+          <circle cx="0" cy="-91" r="37" fill="#397b68"/>
+          <circle cx="-23" cy="-70" r="28" fill="#438a70"/>
+          <circle cx="25" cy="-69" r="30" fill="#32725f"/>
+          <circle cx="2" cy="-118" r="27" fill="#4b9273"/>
+        </g>
+        <g id="treeTile">
+          <use href="#tree" transform="translate(70 500) scale(.8)"/>
+          <use href="#tree" transform="translate(270 505) scale(1.15)"/>
+          <use href="#tree" transform="translate(500 500) scale(.7)"/>
+          <use href="#tree" transform="translate(720 505) scale(1.05)"/>
+          <use href="#tree" transform="translate(960 500) scale(.75)"/>
+          <use href="#tree" transform="translate(1130 505) scale(1.2)"/>
+        </g>
+        <g id="roadDash"><path d="M18 0H108L124 14H2Z" fill="#f8e8ae" opacity=".85"/></g>
+      </defs>
+
+      <!-- 天空与多层视差背景 -->
+      <rect width="1200" height="700" fill="url(#sky)"/>
+      <circle cx="1015" cy="112" r="105" fill="url(#sun)"/>
+      <circle cx="1015" cy="112" r="46" fill="#fff1a6" opacity=".9"/>
+      <g id="cloudTrack"><use href="#cloudTile"/><use href="#cloudTile" x="1200"/></g>
+      <g id="mountainTrack"><use href="#mountainTile"/><use href="#mountainTile" x="1200"/></g>
+      <rect y="410" width="1200" height="180" fill="url(#grass)"/>
+      <g id="hillTrack"><use href="#hillTile"/><use href="#hillTile" x="1200"/></g>
+      <g id="treeTrack"><use href="#treeTile"/><use href="#treeTile" x="1200"/></g>
+
+      <!-- 道路 -->
+      <path d="M0 540Q300 524 600 540T1200 540V700H0Z" fill="url(#road)"/>
+      <path d="M0 540Q300 524 600 540T1200 540" fill="none" stroke="#d7d7b5" stroke-width="8"/>
+      <path d="M0 564Q300 548 600 564T1200 564" fill="none" stroke="#829397" stroke-width="3" opacity=".55"/>
+      <g id="roadTrack">
+        <use href="#roadDash" x="-160" y="642"/><use href="#roadDash" y="642"/>
+        <use href="#roadDash" x="160" y="642"/><use href="#roadDash" x="320" y="642"/>
+        <use href="#roadDash" x="480" y="642"/><use href="#roadDash" x="640" y="642"/>
+        <use href="#roadDash" x="800" y="642"/><use href="#roadDash" x="960" y="642"/>
+        <use href="#roadDash" x="1120" y="642"/><use href="#roadDash" x="1280" y="642"/>
+      </g>
+      <ellipse cx="610" cy="611" rx="326" ry="22" fill="#152f35" opacity=".24" filter="url(#blur)"/>
+
+      <!-- 车轮：外胎不动，辐条与轮圈标记旋转 -->
+      <g transform="translate(430 500)">
+        <circle r="105" fill="#eaf3ed" fill-opacity=".12" stroke="#203940" stroke-width="13"/>
+        <circle r="94" fill="none" stroke="#b9d4d5" stroke-width="4"/>
+        <g id="rearRotor" stroke="#92afb3" stroke-width="2">
+          <path d="M0-91V91M-91 0H91M-79-45 79 45M-79 45 79-45M-45-79 45 79M-45 79 45-79"/>
+          <path d="M0-94V-82" stroke="#f3b94f" stroke-width="6"/>
+          <circle r="12" fill="#35535a" stroke="#d5e3df" stroke-width="4"/>
+        </g>
+      </g>
+      <g transform="translate(790 500)">
+        <circle r="105" fill="#eaf3ed" fill-opacity=".12" stroke="#203940" stroke-width="13"/>
+        <circle r="94" fill="none" stroke="#b9d4d5" stroke-width="4"/>
+        <g id="frontRotor" stroke="#92afb3" stroke-width="2">
+          <path d="M0-91V91M-91 0H91M-79-45 79 45M-79 45 79-45M-45-79 45 79M-45 79 45-79"/>
+          <path d="M0-94V-82" stroke="#f3b94f" stroke-width="6"/>
+          <circle r="12" fill="#35535a" stroke="#d5e3df" stroke-width="4"/>
+        </g>
+      </g>
+
+      <!-- 远侧腿，与近侧腿相差半圈 -->
+      <g stroke="#c9853f" stroke-linecap="round" fill="none">
+        <line id="farThigh" stroke-width="17"/>
+        <line id="farShin" stroke-width="13"/>
+        <circle id="farKnee" r="9" fill="#c9853f" stroke="none"/>
+      </g>
+      <g id="farFoot"><path d="M-9-8Q1-14 12-6L30-1Q34 5 25 7H-7Q-14 2-9-8Z" fill="#cf8b45"/></g>
+
+      <!-- 自行车车架 -->
+      <path d="M430 500 566 481 585 500 430 500M566 481 585 500" fill="none" stroke="#263e45" stroke-width="4" opacity=".75"/>
+      <g fill="none" stroke="#248b96" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M430 500 520 360 585 500 430 500Z"/>
+        <path d="M520 360 720 370 585 500 720 370"/>
+      </g>
+      <path d="M520 360 585 500M520 360 720 370" fill="none" stroke="#54b6b5" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <path d="M710 366 790 500M724 368 790 500" fill="none" stroke="#26717d" stroke-width="8" stroke-linecap="round"/>
+      <path d="M720 370 735 315 770 305" fill="none" stroke="#34555c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M520 360 510 342" stroke="#526c70" stroke-width="9" stroke-linecap="round"/>
+      <path d="M476 349Q510 337 545 349" fill="none" stroke="#263d43" stroke-width="15" stroke-linecap="round"/>
+
+      <!-- 鹈鹕身体、长颈和标志性大喙 -->
+      <path d="M454 282 378 246Q392 294 438 326L397 330Q433 353 475 337Z" fill="#d6e2de"/>
+      <path d="M450 230C485 185 565 190 600 245 635 300 600 365 535 380 465 395 405 350 412 292 415 265 430 245 450 230Z" fill="url(#feather)"/>
+      <path d="M540 285C575 250 545 205 565 165 580 135 620 135 640 160 655 185 625 210 610 235 595 260 610 290 590 315Z" fill="url(#feather)"/>
+      <circle cx="608" cy="139" r="58" fill="url(#feather)"/>
+      <path d="M575 101Q558 71 590 88 585 58 609 88 625 60 629 97" fill="#f7f8ed"/>
+      <path d="M635 135C700 128 785 142 858 164 780 176 705 179 638 168Z" fill="url(#beak)"/>
+      <path d="M638 163C710 169 787 168 858 164 808 204 737 232 670 209 650 201 640 184 638 163Z" fill="#f2a64c"/>
+      <path d="M658 175Q750 185 827 171" fill="none" stroke="#d77b39" stroke-width="3" opacity=".65"/>
+      <path d="M650 148Q746 145 839 162" fill="none" stroke="#ffe18a" stroke-width="3" opacity=".8"/>
+      <circle cx="627" cy="123" r="10" fill="#fff"/>
+      <circle cx="629" cy="124" r="6" fill="#19343a"/>
+      <circle cx="631" cy="121" r="2" fill="#fff"/>
+      <path d="M611 108Q628 101 641 111" fill="none" stroke="#7c9998" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- 链盘与两根相差 180° 的曲柄 -->
+      <circle cx="585" cy="500" r="34" fill="#29464d" stroke="#b8cdcc" stroke-width="5"/>
+      <g id="chainRing" fill="#d8e4df">
+        <circle cx="585" cy="476" r="4"/><circle cx="608" cy="493" r="4"/>
+        <circle cx="599" cy="519" r="4"/><circle cx="571" cy="519" r="4"/><circle cx="562" cy="493" r="4"/>
+      </g>
+      <line id="farCrank" x1="585" y1="500" stroke="#8b744f" stroke-width="7" stroke-linecap="round"/>
+      <line id="nearCrank" x1="585" y1="500" stroke="#e2ece6" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="585" cy="500" r="9" fill="#e8eee7"/>
+      <g id="farPedal"><rect x="-22" y="4" width="44" height="8" rx="3" fill="#6e604c"/></g>
+      <g id="nearPedal"><rect x="-24" y="4" width="48" height="9" rx="3" fill="#263f46" stroke="#b9ccca" stroke-width="2"/></g>
+
+      <!-- 近侧腿：膝点由双骨骼反向运动学实时计算 -->
+      <g stroke="#e4a04d" stroke-linecap="round" fill="none">
+        <line id="nearThigh" stroke-width="19"/>
+        <line id="nearShin" stroke-width="14"/>
+        <circle id="nearKnee" r="10" fill="#e4a04d" stroke="none"/>
+      </g>
+      <g id="nearFoot"><path d="M-9-8Q1-14 12-6L30-1Q34 5 25 7H-7Q-14 2-9-8Z" fill="#e8a44f"/></g>
+
+      <!-- 翅膀伸向车把 -->
+      <path d="M500 235C555 215 615 242 657 268 695 291 729 298 765 301 748 324 714 329 674 317 625 305 583 304 544 291 518 282 500 260 500 235Z" fill="url(#wing)"/>
+      <path d="M550 266Q622 276 686 306M578 248Q646 268 713 305M621 292Q670 315 721 316" fill="none" stroke="#a7bdbd" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      <path d="M753 301 778 308" stroke="#263d43" stroke-width="10" stroke-linecap="round"/>
+      <path d="M748 298Q759 291 769 303L763 313Q750 313 748 298Z" fill="#edf2e8"/>
+    </svg>
+  </main>
+
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const crank = { x: 585, y: 500, r: 43 };
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let travel = 0;
+      let previous = 0;
+
+      function moveTrack(id, speed, width = 1200) {
+        $(id).setAttribute('transform', `translate(${-(travel * speed % width)} 0)`);
+      }
+
+      function setLine(id, x1, y1, x2, y2) {
+        const line = $(id);
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+      }
+
+      function updateLeg(name, hipX, hipY, pedalX, pedalY) {
+        const footY = pedalY - 8;
+        const dx = pedalX - hipX;
+        const dy = footY - hipY;
+        const distance = Math.hypot(dx, dy);
+        const upper = 116;
+        const lower = 120;
+        const along = (upper * upper - lower * lower + distance * distance) / (2 * distance);
+        const height = Math.sqrt(Math.max(0, upper * upper - along * along));
+        const middleX = hipX + along * dx / distance;
+        const middleY = hipY + along * dy / distance;
+        // 选择向右、向上的膝点，让膝盖始终朝骑行方向弯曲。
+        const kneeX = middleX + height * dy / distance;
+        const kneeY = middleY - height * dx / distance;
+
+        setLine(`${name}Thigh`, hipX, hipY, kneeX, kneeY);
+        setLine(`${name}Shin`, kneeX, kneeY, pedalX, footY);
+        $(`${name}Knee`).setAttribute('cx', kneeX);
+        $(`${name}Knee`).setAttribute('cy', kneeY);
+        $(`${name}Foot`).setAttribute('transform', `translate(${pedalX} ${footY})`);
+      }
+
+      function render() {
+        const angle = travel * 0.009 - Math.PI / 3;
+        const wheelDegrees = travel * 0.015 * 180 / Math.PI;
+        const nearX = crank.x + Math.cos(angle) * crank.r;
+        const nearY = crank.y + Math.sin(angle) * crank.r;
+        const farX = crank.x - Math.cos(angle) * crank.r;
+        const farY = crank.y - Math.sin(angle) * crank.r;
+
+        $('rearRotor').setAttribute('transform', `rotate(${wheelDegrees})`);
+        $('frontRotor').setAttribute('transform', `rotate(${wheelDegrees})`);
+        $('chainRing').setAttribute('transform', `rotate(${angle * 180 / Math.PI} 585 500)`);
+
+        setLine('nearCrank', crank.x, crank.y, nearX, nearY);
+        setLine('farCrank', crank.x, crank.y, farX, farY);
+        $('nearPedal').setAttribute('transform', `translate(${nearX} ${nearY})`);
+        $('farPedal').setAttribute('transform', `translate(${farX} ${farY})`);
+        updateLeg('near', 548, 337, nearX, nearY);
+        updateLeg('far', 510, 347, farX, farY);
+
+        moveTrack('cloudTrack', 0.025);
+        moveTrack('mountainTrack', 0.07);
+        moveTrack('hillTrack', 0.14);
+        moveTrack('treeTrack', 0.34);
+        moveTrack('roadTrack', 1, 160);
+      }
+
+      function animate(now) {
+        const delta = previous ? Math.min((now - previous) / 1000, 0.04) : 0;
+        previous = now;
+        travel += delta * 300;
+        render();
+        requestAnimationFrame(animate);
+      }
+
+      render();
+      if (!reduceMotion) requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
